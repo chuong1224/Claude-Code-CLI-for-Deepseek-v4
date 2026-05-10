@@ -1,13 +1,14 @@
-# Environment files
+# Environment
 .env
 .env.*
 !.env.example
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
+*~
 
 # Node
 node_modules/
@@ -15,3 +16,7 @@ node_modules/
 # IDE
 .vscode/
 .idea/
+*.sublime-*
+
+# Logs
+*.log

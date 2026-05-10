@@ -1,19 +1,34 @@
-# Claude Code CLI for DeepSeek V4 🚀
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4)
+[![License](https://img.shields.io/github/license/chuong1224/Claude-Code-CLI-for-Deepseek-v4)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/chuong1224/Claude-Code-CLI-for-Deepseek-v4)](https://github.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4/commits/main)
+[![GitHub Repo stars](https://img.shields.io/github/stars/chuong1224/Claude-Code-CLI-for-Deepseek-v4?style=social)](https://github.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4/stargazers)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+# Claude Code CLI for DeepSeek V4
 
-**Run Claude Code CLI using DeepSeek V4 as the AI backend — no Anthropic API key required!**
+> **Run Claude Code CLI using DeepSeek V4 as the AI backend — no Anthropic API key required.**  
+> *Chạy Claude Code CLI với backend DeepSeek V4 — không cần API key Anthropic.*
 
-This repo provides everything you need to configure [Claude Code CLI](https://github.com/anthropics/claude-code) (Anthropic's official coding agent) to work with **DeepSeek V4** models through the DeepSeek Anthropic-compatible endpoint. Setup takes **under 2 minutes**.
+---
 
-## ✨ Why?
+## English
 
-- ✅ **Free/cheap** — Use DeepSeek V4 instead of paid Anthropic API
-- ✅ **Claude Code's agentic coding** — Same powerful agent loop, different (better) backend
-- ✅ **Massive context** — Up to 1M tokens with DeepSeek V4 Flash / Pro
-- ✅ **Zero config hassle** — Just run one script and you're done
+### Overview
 
-## 🚀 Quick Start
+This repository provides everything you need to configure [Claude Code CLI](https://github.com/anthropics/claude-code) (Anthropic's official coding agent) to work with **DeepSeek V4** models through the DeepSeek Anthropic-compatible endpoint. Setup takes **under 2 minutes**.
+
+**Why?**
+- ✅ **Cost-effective** — Use DeepSeek V4 instead of paid Anthropic API
+- ✅ **Claude Code's agentic coding** — Same powerful agent loop, different backend
+- ✅ **Massive context** — Up to 1M tokens with DeepSeek V4
+- ✅ **Zero config hassle** — Just run one script and done
+
+### Features
+
+- 🪟 **Windows auto-setup** (`setup.ps1`) — One command in PowerShell
+- 🐧 **macOS/Linux auto-setup** (`setup.sh`) — One command in terminal
+- 🧠 **Model mapping** — Correct model routing between Claude Code and DeepSeek
+- 🔧 **Manual setup guide** — For those who prefer step-by-step
+- 💡 **Usage examples** — One-shot, interactive, and session modes
 
 ### Prerequisites
 
@@ -24,56 +39,33 @@ This repo provides everything you need to configure [Claude Code CLI](https://gi
   ```
 - **DeepSeek API key** — Get one from [platform.deepseek.com](https://platform.deepseek.com/api_keys)
 
-### Windows
+### Quick Start
 
-Open **PowerShell** as Administrator and run:
-
+**Windows (PowerShell):**
 ```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 iex (Invoke-RestMethod https://raw.githubusercontent.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4/main/setup.ps1)
 ```
 
-### macOS / Linux
-
+**macOS / Linux:**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4/main/setup.sh | bash
 ```
 
-### What the script does:
+### Manual Setup
 
-1. Sets the `ANTHROPIC_BASE_URL` environment variable to DeepSeek's Anthropic-compatible endpoint
-2. Sets the `ANTHROPIC_API_KEY` environment variable to your DeepSeek key
-3. Verifies everything works with a test prompt
+Set these environment variables before running `claude`:
 
-> **Note:** Environment variables set by the script are **session-only**. To make them permanent, add them to your shell profile (`.bashrc`, `.zshrc`, or Windows Environment Variables).
-
-## 🔧 Manual Setup
-
-If you prefer to configure manually, here's all you need:
-
-### 1. Set environment variables
-
-**Windows (PowerShell):**
-```powershell
-set ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
-set ANTHROPIC_API_KEY=sk-your-deepseek-api-key-here
-```
-
-**macOS / Linux:**
 ```bash
 export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
 export ANTHROPIC_API_KEY=sk-your-deepseek-api-key-here
 ```
 
-### 2. Run Claude Code
-
+Then run:
 ```bash
-claude --print --model "deepseek-v4-pro" "describe what you can do"
+claude --print --bare --model "deepseek-v4-pro" "describe what you can do"
 ```
 
-## 🧠 Model Mapping
-
-When Claude Code CLI sends model requests, DeepSeek's endpoint maps them as follows:
+### Model Mapping
 
 | Claude Code Model Request | DeepSeek Model | Use Case |
 |---|---|---|
@@ -83,48 +75,97 @@ When Claude Code CLI sends model requests, DeepSeek's endpoint maps them as foll
 | `claude-sonnet-4-6` | `deepseek-v4-flash` | Fallback compatibility |
 | `deepseek-reasoner` | `deepseek-v4-flash` | Reasoning tasks |
 
-> **Pro tip:** For serious coding work, always pass `--model "deepseek-v4-pro"` for better results.
+### License
 
-## 📋 Example Usage
+MIT License
 
-### One-shot mode (best for scripting)
+---
 
-```bash
-claude --print --bare --model "deepseek-v4-pro" "Write a Python function to merge two sorted lists"
+## Tiếng Việt
+
+### Tổng quan
+
+Repository này cung cấp mọi thứ cần thiết để cấu hình [Claude Code CLI](https://github.com/anthropics/claude-code) (công cụ coding agent chính thức của Anthropic) hoạt động với các mô hình **DeepSeek V4** thông qua endpoint tương thích Anthropic của DeepSeek. Setup chỉ mất **dưới 2 phút**.
+
+**Tại sao nên dùng?**
+- ✅ **Tiết kiệm** — Dùng DeepSeek V4 thay vì API Anthropic tính phí cao
+- ✅ **Agentic coding của Claude Code** — Giữ nguyên trải nghiệm, đổi backend
+- ✅ **Context khổng lồ** — Lên đến 1M tokens với DeepSeek V4
+- ✅ **Không cần config rườm rà** — Chạy một script là xong
+
+### Tính năng
+
+- 🪟 **Auto-setup cho Windows** (`setup.ps1`) — Một lệnh PowerShell
+- 🐧 **Auto-setup cho macOS/Linux** (`setup.sh`) — Một lệnh terminal
+- 🧠 **Model mapping** — Định tuyến model chính xác giữa Claude Code và DeepSeek
+- 🔧 **Hướng dẫn thủ công** — Cho ai thích tự làm từng bước
+- 💡 **Ví dụ sử dụng** — One-shot, interactive, và session modes
+
+### Yêu cầu
+
+- **Node.js** 18+ ([cài đặt](https://nodejs.org/))
+- **Claude Code CLI** cài đặt global:
+  ```bash
+  npm install -g @anthropic-ai/claude-code
+  ```
+- **DeepSeek API key** — Lấy tại [platform.deepseek.com](https://platform.deepseek.com/api_keys)
+
+### Cài đặt nhanh
+
+**Windows (PowerShell):**
+```powershell
+iex (Invoke-RestMethod https://raw.githubusercontent.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4/main/setup.ps1)
 ```
 
-The `--bare` flag bypasses OAuth and uses the API key directly.
+**macOS / Linux:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4/main/setup.sh | bash
+```
 
-### Interactive session
+Script sẽ:
+1. Kiểm tra Node.js và Claude Code CLI
+2. Hỏi nhập DeepSeek API key
+3. Set biến môi trường (tạm thời hoặc vĩnh viễn)
+4. Kiểm tra kết nối hoạt động
 
+### Cài đặt thủ công
+
+Set các biến môi trường trước khi chạy `claude`:
+
+```bash
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_API_KEY=sk-your-deepseek-api-key-here
+```
+
+Sau đó chạy:
+```bash
+claude --print --bare --model "deepseek-v4-pro" "describe what you can do"
+```
+
+### Ví dụ sử dụng
+
+**One-shot (trả lời nhanh):**
+```bash
+claude --print --bare --model "deepseek-v4-pro" "Viết hàm Python merge hai sorted list"
+```
+
+**Interactive (phiên làm việc):**
 ```bash
 claude --model "deepseek-v4-pro"
 ```
 
-### With custom system prompt
+### Giấy phép
 
-```bash
-claude --model "deepseek-v4-pro" --prompt "You are an expert Python developer. Be concise."
-```
+Giấy phép MIT
 
-## ⚠️ Important Notes
+---
 
-- **`--bare` mode** is required to skip OAuth and use API key authentication
-- DeepSeek V4 Pro is recommended for complex coding tasks
-- Context window: Flash = **1M tokens**, Pro = **1M tokens** (with certain limits)
-- API keys should be kept private — add them to `.env`, never commit them
+## Version History
 
-## ❓ FAQ
+| Version | Date       | Changes |
+|---------|------------|---------|
+| 1.0.0   | 2026-05-10 | Initial release |
 
-**Q: Is DeepSeek V4 compatible with all Claude Code features?**
-A: Most features work, including autonomous coding, file editing, and bash commands. Some Claude-specific features may not be available.
+---
 
-**Q: How much does it cost?**
-A: DeepSeek's pricing is significantly cheaper than Anthropic's. Check [DeepSeek Pricing](https://platform.deepseek.com/usage) for current rates.
-
-**Q: What if I get rate limited?**
-A: DeepSeek has rate limits based on your API key tier. For heavy usage, consider upgrading your DeepSeek account.
-
-## 📄 License
-
-MIT
+*Repo: https://github.com/chuong1224/Claude-Code-CLI-for-Deepseek-v4* | *Licensed under [MIT](LICENSE)*
